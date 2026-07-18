@@ -6,6 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="이름찾기">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
 <title>이름찾기 — 이름 인출 훈련</title>
 <style>
 :root{
@@ -52,6 +54,7 @@ header .stats-btn{margin-left:auto;font-size:13px;color:var(--blue);background:n
 }
 .card.drag{transition:none}
 .card .emoji{font-size:min(38vw,150px);line-height:1.1}
+.card .gest svg{width:min(52vw,210px);height:auto}
 .card .hint{font-size:22px;font-weight:700;line-height:1.5;color:var(--ink);word-break:keep-all}
 .card .catlabel{position:absolute;top:16px;left:18px;font-size:12px;font-weight:800;
   color:var(--sub);letter-spacing:.06em}
@@ -128,15 +131,15 @@ header .stats-btn{margin-left:auto;font-size:13px;color:var(--blue);background:n
 <body>
 
 <header>
-  <h1>이름찾기</h1><span class="ver">v1.0.0</span>
+  <h1>이름찾기</h1><span class="ver">v1.5.0</span>
   <button class="stats-btn" onclick="openStats()">통계</button>
 </header>
 
 <div class="cats" id="cats"></div>
 
 <div class="modes">
-  <button class="mode on" id="mSwipe" onclick="setMode('swipe')">👆 스와이프</button>
-  <button class="mode" id="mMC" onclick="setMode('mc')">✅ 객관식</button>
+  <button class="mode on" id="mSwipe" onclick="setMode('swipe')">↔️ 스와이프</button>
+  <button class="mode" id="mMC" onclick="setMode('mc')">📝 객관식</button>
 </div>
 
 <div id="stage"></div>
@@ -196,6 +199,18 @@ header .stats-btn{margin-left:auto;font-size:13px;color:var(--blue);background:n
 /* ============ 데이터 ============ */
 const E = (e,a)=>({t:"e",e,a});           // emoji card
 const H = (h,a,s)=>({t:"h",h,a,s});       // hint card (s=부가설명)
+const V = (v,a,s)=>({t:"v",v,a,s});       // svg 그림 card
+
+/* 제스처 그림 (SVG) */
+const SVG = {
+  tap:`<svg viewBox="0 0 200 200" width="200" height="200"><circle cx="100" cy="100" r="22" fill="#2F6FED"/><circle cx="100" cy="100" r="40" fill="none" stroke="#2F6FED" stroke-width="4" opacity=".45"/><circle cx="100" cy="100" r="58" fill="none" stroke="#2F6FED" stroke-width="3" opacity=".2"/></svg>`,
+  dtap:`<svg viewBox="0 0 200 200" width="200" height="200"><circle cx="100" cy="100" r="22" fill="#2F6FED"/><circle cx="100" cy="100" r="40" fill="none" stroke="#2F6FED" stroke-width="4" opacity=".45"/><text x="150" y="70" font-size="40" font-weight="800" fill="#1B2733">×2</text></svg>`,
+  long:`<svg viewBox="0 0 200 200" width="200" height="200"><circle cx="90" cy="110" r="22" fill="#2F6FED"/><circle cx="90" cy="110" r="42" fill="none" stroke="#2F6FED" stroke-width="4" opacity=".4"/><circle cx="150" cy="60" r="26" fill="none" stroke="#1B2733" stroke-width="5"/><line x1="150" y1="60" x2="150" y2="46" stroke="#1B2733" stroke-width="5" stroke-linecap="round"/><line x1="150" y1="60" x2="161" y2="66" stroke="#1B2733" stroke-width="5" stroke-linecap="round"/></svg>`,
+  swipe:`<svg viewBox="0 0 200 200" width="200" height="200"><circle cx="50" cy="100" r="18" fill="#2F6FED" opacity=".25"/><circle cx="85" cy="100" r="18" fill="#2F6FED" opacity=".5"/><circle cx="120" cy="100" r="20" fill="#2F6FED"/><path d="M120 100 H180 M180 100 L160 84 M180 100 L160 116" stroke="#1B2733" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`,
+  drag:`<svg viewBox="0 0 200 200" width="200" height="200"><rect x="30" y="80" width="44" height="44" rx="10" fill="#2F6FED" opacity=".3"/><rect x="120" y="80" width="44" height="44" rx="10" fill="#2F6FED"/><path d="M80 102 H112" stroke="#1B2733" stroke-width="6" stroke-dasharray="8 8" stroke-linecap="round"/></svg>`,
+  scroll:`<svg viewBox="0 0 200 200" width="200" height="200"><circle cx="100" cy="100" r="20" fill="#2F6FED"/><path d="M100 70 V30 M100 30 L86 46 M100 30 L114 46 M100 130 V170 M100 170 L86 154 M100 170 L114 154" stroke="#1B2733" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`,
+  pinch:`<svg viewBox="0 0 200 200" width="200" height="200"><circle cx="70" cy="130" r="18" fill="#2F6FED"/><circle cx="130" cy="70" r="18" fill="#2F6FED"/><path d="M84 116 L60 140 M60 140 L60 122 M60 140 L78 140 M116 84 L140 60 M140 60 L140 78 M140 60 L122 60" stroke="#1B2733" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`
+};
 
 const PRESET = {
   "동물":[
@@ -315,6 +330,59 @@ const PRESET = {
     H("1969년 인류 최초로 달에 착륙한 우주선","아폴로 11호"),
     H("세계에서 가장 오래된 금속활자본 (청주에서 인쇄)","직지심체요절","= 직지")
   ],
+  "용어":[
+    V(SVG.tap,"탭","화면을 한 번 가볍게 톡 누르기"),
+    V(SVG.dtap,"더블 탭","빠르게 두 번 연속 누르기"),
+    V(SVG.long,"길게 누르기","손가락을 떼지 않고 1~2초 누르고 있기 (롱 프레스)"),
+    V(SVG.swipe,"스와이프","손가락으로 화면을 빠르게 옆으로 쓸어 넘기기"),
+    V(SVG.drag,"드래그","누른 채로 끌어서 다른 위치로 옮기기"),
+    V(SVG.scroll,"스크롤","화면을 위아래로 밀어서 내용 이동하기"),
+    V(SVG.pinch,"핀치","두 손가락을 벌리거나 오므려 확대·축소하기"),
+    H("손가락을 떼지 않고 천천히 밀어서 움직이는 동작 (예: 밀어서 잠금해제)","슬라이드"),
+    H("화면을 아래로 당겨서 최신 내용을 다시 불러오는 것","새로고침"),
+    H("지금 보이는 화면을 그대로 사진처럼 저장하는 것","캡처","= 스크린샷"),
+    H("아이디와 비밀번호를 입력해 서비스에 들어가는 것","로그인"),
+    H("인터넷에서 파일을 내 기기로 받는 것","다운로드"),
+    H("내 기기의 파일을 인터넷에 올리는 것","업로드"),
+    H("선 없이 인터넷에 연결해주는 무선 통신","와이파이"),
+    H("이어폰·스피커 등을 선 없이 연결하는 근거리 무선 기술","블루투스"),
+    H("네모난 격자무늬 코드, 카메라로 찍으면 링크로 연결됨","QR코드"),
+    H("우물 정(#) 기호를 붙여 글을 분류하는 표시","해시태그"),
+    H("파일을 내려받지 않고 실시간으로 재생하는 것 (음악·영상)","스트리밍"),
+    H("앱이 보내는 소식 메시지 (화면 위에 뜨는 것)","알림","= 푸시"),
+    H("자주 가는 페이지를 저장해두는 기능","즐겨찾기","= 북마크"),
+    H("누르면 다른 페이지로 이동하는 주소 연결","링크"),
+    H("스마트폰에 설치해서 쓰는 프로그램","앱","= 애플리케이션"),
+    H("글자 대신 감정을 표현하는 작은 그림 문자","이모티콘","= 이모지"),
+    H("여러 사람과 실시간으로 대화하는 온라인 방","채팅"),
+    H("인터넷에 접속할 때 쓰는 프로그램 (사파리, 크롬 등)","브라우저"),
+    H("내 정보가 담긴 서비스 이용 자격 (아이디)","계정"),
+    H("무선 인터넷 데이터를 다른 기기에 나눠주는 기능","핫스팟"),
+    H("비행기 모드처럼 화면 위에서 쓸어내려 여는 설정 모음","제어센터"),
+    H("문자·사진을 복사해서 다른 곳에 붙이는 것","복사·붙여넣기"),
+    H("영상이 뚝뚝 끊길 때 흔히 말하는 현상","버퍼링"),
+    H("식당·카페에서 화면을 눌러 주문하는 무인 기계","키오스크"),
+    H("1분 내외의 짧은 영상 (유튜브 쇼츠, 릴스 등)","숏폼","= 쇼츠"),
+    H("유튜브에 영상을 올리는 사람","유튜버"),
+    H("SNS에서 영향력이 큰 사람","인플루언서"),
+    H("채널의 새 영상을 계속 받아보겠다고 등록하는 것","구독"),
+    H("게시물에 하트·엄지를 눌러 호감을 표시하는 것","좋아요"),
+    H("게시물 아래에 남기는 글","댓글"),
+    H("실시간으로 진행하는 인터넷 방송","라이브","= 라방"),
+    H("내 취향에 맞는 영상을 자동으로 골라 보여주는 것","알고리즘"),
+    H("인터넷에서 유행하는 재미있는 사진·영상","밈"),
+    H("SNS에서 개인끼리 주고받는 비공개 메시지","DM","= 디엠"),
+    H("자기 일상을 영상으로 찍어 올리는 것","브이로그"),
+    H("SNS에서 상대의 소식을 받아보겠다고 등록하는 것","팔로우"),
+    H("넷플릭스처럼 인터넷으로 영화·드라마를 보는 서비스","OTT"),
+    H("카드 없이 휴대폰으로 결제하는 것 (삼성페이, 카카오페이 등)","간편결제","= 페이"),
+    H("사람처럼 대화하며 질문에 답해주는 컴퓨터 프로그램","인공지능","= AI"),
+    H("사진·파일을 인터넷 저장 공간에 보관하는 것","클라우드"),
+    H("음식점 안 가고 앱으로 시켜 먹는 것","배달앱"),
+    H("중고 물건을 사고파는 대표적인 동네 거래 앱","당근마켓","= 당근"),
+    H("24시간 뒤 사라지는 SNS 게시물","스토리"),
+    H("무선 이어폰을 부르는 대표적인 애플 제품 이름","에어팟")
+  ],
   "개인":[]
 };
 const CATS = Object.keys(PRESET);
@@ -364,7 +432,7 @@ function renderCats(){
     const b = document.createElement("button");
     b.className = "chip"+(c===cat?" on":"");
     b.textContent = c;
-    b.onclick = ()=>{ cat=c; renderCats(); document.getElementById("addbar").style.display = c==="개인"?"block":"none"; nextCard(); };
+    b.onclick = ()=>{ cat=c; history=[]; cur=null; renderCats(); document.getElementById("addbar").style.display = c==="개인"?"block":"none"; nextCard(); };
     el.appendChild(b);
   });
 }
@@ -403,8 +471,9 @@ function renderCard(cd){
   const c = document.createElement("div");
   c.className = "card"; c.id = "card";
   const done = stat(cur.id);
-  let inner = `<span class="catlabel">${cat}</span><span class="count">${done.seen>0?`${done.seen}회 · 오답 ${done.wrong}`:"새 카드"}</span>`;
+  let inner = `<span class="catlabel">${cur.id.split("#")[0]}</span><span class="count">${done.seen>0?`${done.seen}회 · 오답 ${done.wrong}`:"새 카드"}</span>`;
   if(cur.t==="e") inner += `<div class="emoji">${cur.e}</div>`;
+  else if(cur.t==="v") inner += `<div class="gest">${cur.v}</div>`;
   else if(cur.t==="c" && cur.img) inner += `<img src="${cur.img}" style="max-width:70%;max-height:38vh;border-radius:16px">${cur.h?`<div class="hint" style="margin-top:12px;font-size:17px">${cur.h}</div>`:""}`;
   else inner += `<div class="hint">${cur.h}</div>`;
   inner += `<div class="answer">${cur.a}</div>`;
