@@ -142,7 +142,7 @@ header .stats-btn{margin-left:auto;font-size:13px;color:var(--blue);background:n
 <div id="stage"></div>
 
 <div class="swipe-legend" id="legend">
-  <span class="l">← 못 외웠다</span><span class="r">외웠다 →</span>
+  <span class="l">← 이전 문제</span><span class="r">다음 문제 →</span>
 </div>
 
 <div id="mcArea"></div>
@@ -206,7 +206,11 @@ const PRESET = {
     E("🦢","백조"),E("🐢","거북이"),E("🐊","악어"),E("🦎","도마뱀"),E("🐍","뱀"),
     E("🐙","문어"),E("🦑","오징어"),E("🦀","게"),E("🦞","바닷가재"),E("🐬","돌고래"),
     E("🐳","고래"),E("🦈","상어"),E("🐿️","다람쥐"),E("🦔","고슴도치"),E("🦇","박쥐"),
-    E("🐫","낙타"),E("🦌","사슴"),E("🐄","젖소"),E("🐎","말"),E("🐖","돼지")
+    E("🐫","낙타"),E("🦌","사슴"),E("🐄","젖소"),E("🐎","말"),E("🐖","돼지"),
+    E("🐇","토끼"),E("🐁","쥐"),E("🐈","고양이"),E("🐕","개"),E("🐓","닭"),
+    E("🦆","오리"),E("🦃","칠면조"),E("🐝","벌"),E("🐜","개미"),E("🦋","나비"),
+    E("🐌","달팽이"),E("🐞","무당벌레"),E("🕷️","거미"),E("🦂","전갈"),E("🐸","개구리"),
+    E("🦭","물개"),E("🦦","수달"),E("🦥","나무늘보"),E("🐐","염소"),E("🐑","양")
   ],
   "사물":[
     E("☂️","우산"),E("✂️","가위"),E("🔨","망치"),E("🪛","드라이버"),E("🔧","렌치"),
@@ -216,7 +220,11 @@ const PRESET = {
     E("⌛","모래시계"),E("🧭","나침반"),E("🔭","망원경"),E("🔬","현미경"),E("⚖️","저울"),
     E("🪞","거울"),E("🧷","옷핀"),E("🪡","바늘"),E("🧵","실"),E("🎒","배낭"),
     E("👓","안경"),E("🥢","젓가락"),E("🥄","숟가락"),E("🍴","포크"),E("🔪","칼"),
-    E("🫖","주전자"),E("🪤","쥐덫"),E("🎈","풍선"),E("🪁","연"),E("📎","클립")
+    E("🫖","주전자"),E("🪤","쥐덫"),E("🎈","풍선"),E("🪁","연"),E("📎","클립"),
+    E("✏️","연필"),E("📏","자"),E("🖌️","붓"),E("🗑️","쓰레기통"),E("🔑","열쇠"),
+    E("🔒","자물쇠"),E("🛒","쇼핑카트"),E("🧽","수세미"),E("🩹","반창고"),E("💉","주사기"),
+    E("💊","알약"),E("🩺","청진기"),E("🔋","건전지"),E("💡","전구"),E("🔌","플러그"),
+    E("🥁","북"),E("🎸","기타"),E("🎻","바이올린"),E("🎹","피아노"),E("🎺","트럼펫")
   ],
   "국기":[
     E("🇰🇷","대한민국"),E("🇯🇵","일본"),E("🇨🇳","중국"),E("🇺🇸","미국"),E("🇬🇧","영국"),
@@ -224,7 +232,10 @@ const PRESET = {
     E("🇨🇦","캐나다"),E("🇧🇷","브라질"),E("🇦🇷","아르헨티나"),E("🇲🇽","멕시코"),E("🇦🇺","호주"),
     E("🇮🇳","인도"),E("🇹🇭","태국"),E("🇻🇳","베트남"),E("🇵🇭","필리핀"),E("🇮🇩","인도네시아"),
     E("🇹🇷","튀르키예"),E("🇪🇬","이집트"),E("🇿🇦","남아프리카공화국"),E("🇸🇦","사우디아라비아"),E("🇨🇭","스위스"),
-    E("🇸🇪","스웨덴"),E("🇳🇴","노르웨이"),E("🇳🇱","네덜란드"),E("🇬🇷","그리스"),E("🇵🇹","포르투갈")
+    E("🇸🇪","스웨덴"),E("🇳🇴","노르웨이"),E("🇳🇱","네덜란드"),E("🇬🇷","그리스"),E("🇵🇹","포르투갈"),
+    E("🇨🇱","칠레"),E("🇵🇪","페루"),E("🇨🇴","콜롬비아"),E("🇵🇱","폴란드"),E("🇺🇦","우크라이나"),
+    E("🇫🇮","핀란드"),E("🇩🇰","덴마크"),E("🇧🇪","벨기에"),E("🇦🇹","오스트리아"),E("🇮🇪","아일랜드"),
+    E("🇳🇿","뉴질랜드"),E("🇸🇬","싱가포르"),E("🇲🇾","말레이시아"),E("🇲🇳","몽골"),E("🇰🇿","카자흐스탄")
   ],
   "인체":[
     E("🫀","심장"),E("🫁","폐"),E("🧠","뇌"),E("🦷","치아"),E("🦴","뼈"),
@@ -234,7 +245,13 @@ const PRESET = {
     H("소변을 만들어내는 장기 (좌우 한 쌍)","신장","= 콩팥"),
     H("혈당을 조절하는 인슐린을 만드는 장기","췌장"),
     H("음식물의 영양분을 흡수하는 긴 장기","소장"),
-    H("수분을 흡수하고 변을 만드는 장기","대장")
+    H("수분을 흡수하고 변을 만드는 장기","대장"),
+    H("입에서 위까지 음식을 내려보내는 관","식도"),
+    H("소변을 저장해두는 주머니","방광"),
+    E("💪","근육"),
+    H("몸 전체를 덮고 있는 가장 큰 기관","피부"),
+    H("등 가운데를 지나는 뼈 기둥","척추","= 등뼈"),
+    H("목 앞쪽에서 숨이 지나가는 관","기도")
   ],
   "인물·사건":[
     H("한글을 창제한 조선의 4대 왕","세종대왕"),
@@ -276,7 +293,27 @@ const PRESET = {
     H("1950년 6월 25일 시작된 전쟁","6·25전쟁","= 한국전쟁"),
     H("1988년 대한민국에서 열린 올림픽","서울올림픽"),
     H("2002년 대한민국이 4강에 오른 대회","한일월드컵"),
-    H("매년 10월 9일, 한글 창제를 기념하는 날","한글날")
+    H("매년 10월 9일, 한글 창제를 기념하는 날","한글날"),
+    H("'그래도 지구는 돈다'라고 말한 과학자","갈릴레이"),
+    H("세계 최초로 비행기를 만든 형제","라이트 형제"),
+    H("청력을 잃고도 '운명 교향곡'을 작곡한 음악가","베토벤"),
+    H("해바라기와 '별이 빛나는 밤'을 그린 화가","고흐"),
+    H("로미오와 줄리엣을 쓴 영국 작가","셰익스피어"),
+    H("라듐을 발견하고 노벨상을 두 번 받은 여성 과학자","퀴리 부인"),
+    H("'백의의 천사'로 불리는 간호사","나이팅게일"),
+    H("보지도 듣지도 못했지만 작가가 된 인물","헬렌 켈러"),
+    H("노예 해방을 선언한 미국 대통령","링컨"),
+    H("동의보감을 쓴 조선의 의사","허준"),
+    H("씨름 그림으로 유명한 조선의 풍속화가","김홍도"),
+    H("어린이날을 만든 사람","방정환"),
+    H("애국가를 작곡한 사람","안익태"),
+    H("소 그림으로 유명한 화가","이중섭"),
+    H("'코리안 특급'으로 불린 메이저리그 투수","박찬호"),
+    H("알파고와 바둑 대결을 한 기사","이세돌"),
+    H("쇼팽 콩쿠르에서 우승한 한국인 피아니스트","조성진"),
+    H("1945년 8월 15일, 일본으로부터 해방된 날","광복절"),
+    H("1969년 인류 최초로 달에 착륙한 우주선","아폴로 11호"),
+    H("세계에서 가장 오래된 금속활자본 (청주에서 인쇄)","직지심체요절","= 직지")
   ],
   "개인":[]
 };
@@ -333,6 +370,7 @@ function renderCats(){
 }
 
 function setMode(m){
+  if(mode === m && cur) return;   // 같은 모드 버튼 연타 시 문제 안 넘어감
   mode = m;
   document.getElementById("mSwipe").classList.toggle("on", m==="swipe");
   document.getElementById("mMC").classList.toggle("on", m==="mc");
@@ -342,9 +380,19 @@ function setMode(m){
   nextCard();
 }
 
+let history = [];   // 이전 문제 스택 (왼쪽 스와이프로 돌아가기)
+
 function nextCard(){
+  if(cur){ history.push(cur); if(history.length>50) history.shift(); }
+  renderCard(pickCard());
+}
+function prevCard(){
+  if(!history.length){ renderCard(cur); return; }   // 돌아갈 문제 없으면 제자리
+  renderCard(history.pop());
+}
+function renderCard(cd){
   mcNext.style.display = "none";
-  cur = pickCard();
+  cur = cd;
   revealed = false;
   stage.innerHTML = "";
   mcArea.innerHTML = "";
@@ -361,8 +409,8 @@ function nextCard(){
   else inner += `<div class="hint">${cur.h}</div>`;
   inner += `<div class="answer">${cur.a}</div>`;
   if(cur.s) inner += `<div class="sub">${cur.s}</div>`;
-  inner += `<div class="tapnote">카드를 눌러 정답 확인</div>`;
-  inner += `<div class="badge know">외웠다</div><div class="badge dont">못 외웠다</div>`;
+  if(mode==="swipe") inner += `<div class="tapnote">카드를 눌러 정답 확인</div>`;
+  inner += `<div class="badge know">다음 →</div><div class="badge dont">← 이전</div>`;
   c.innerHTML = inner;
   stage.appendChild(c);
 
@@ -370,8 +418,7 @@ function nextCard(){
     c.addEventListener("click", ()=>{ if(!dragging.moved) reveal(); });
     attachSwipe(c);
   }else{
-    reveal(false); // 객관식은 문제만, 정답 숨김
-    buildMC();
+    buildMC();   // 객관식은 보기를 눌러야 정답 표시
   }
 }
 
@@ -383,7 +430,6 @@ function reveal(show=true){
 let dragging = {on:false,moved:false,x0:0,y0:0,dx:0};
 function attachSwipe(el){
   const start = e=>{
-    if(!revealed) return;
     const p = e.touches?e.touches[0]:e;
     dragging = {on:true,moved:false,x0:p.clientX,y0:p.clientY,dx:0};
     el.classList.add("drag");
@@ -404,10 +450,14 @@ function attachSwipe(el){
     el.classList.remove("drag");
     const dx = dragging.dx;
     dragging.on = false;
-    if(Math.abs(dx) > 100){
-      el.style.transform = `translateX(${dx>0?500:-500}px) rotate(${dx>0?30:-30}deg)`;
+    if(dx > 100){                       // 오른쪽 = 다음 문제
+      el.style.transform = `translateX(500px) rotate(30deg)`;
       el.style.opacity = "0";
-      setTimeout(()=>verdict(dx>0), 160);
+      setTimeout(nextCard, 160);
+    }else if(dx < -100 && history.length){   // 왼쪽 = 이전 문제
+      el.style.transform = `translateX(-500px) rotate(-30deg)`;
+      el.style.opacity = "0";
+      setTimeout(prevCard, 160);
     }else{
       el.style.transform = "";
       el.querySelectorAll(".badge").forEach(b=>b.style.opacity=0);
